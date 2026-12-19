@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { Helmet } from '@dr.pogodin/react-helmet';
 import { Scissors, Star, Clock, CalendarCheck, ArrowRight, MapPin } from 'lucide-react';
 import Reveal from '@/components/Reveal';
+import { OffersSection } from '@/components/Offers';
 import { SALON_INFO } from '@/utils/dates';
 
 const SERVICE_GROUPS = [
@@ -140,6 +141,8 @@ export default function Home() {
           ))}
         </div>
       </div>
+
+      <OffersSection />
 
       {/* Services preview */}
       <section className="container mx-auto px-4 py-20 md:px-6">
