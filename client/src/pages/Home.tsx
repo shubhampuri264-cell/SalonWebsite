@@ -3,6 +3,7 @@ import { Helmet } from '@dr.pogodin/react-helmet';
 import { Scissors, Star, Clock, CalendarCheck, ArrowRight, MapPin } from 'lucide-react';
 import Reveal from '@/components/Reveal';
 import { OffersSection } from '@/components/Offers';
+import { Snowfall } from '@/components/Christmas';
 import { SALON_INFO } from '@/utils/dates';
 
 const SERVICE_GROUPS = [
@@ -63,8 +64,9 @@ export default function Home() {
       </Helmet>
 
       {/* Hero */}
-      <section className="overflow-hidden">
-        <div className="container mx-auto grid items-center gap-10 px-4 py-16 md:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:py-24">
+      <section className="relative overflow-hidden">
+        <Snowfall />
+        <div className="container relative mx-auto grid items-center gap-10 px-4 py-16 md:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:py-24">
           {/* Copy */}
           <div>
             <div className="animate-rise" style={{ animationDelay: '40ms' }}>

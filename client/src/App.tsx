@@ -3,12 +3,14 @@ import { Routes, Route } from 'react-router-dom';
 import type { Session } from '@supabase/supabase-js';
 import Navbar from '@/components/layout/Navbar';
 import ClosureBanner from '@/components/layout/ClosureBanner';
+import { ChristmasBanner } from '@/components/Christmas';
 import Footer from '@/components/layout/Footer';
 import NoIndex from '@/components/NoIndex';
 import { supabase } from '@/api/supabase';
 import { useCustomerAuthStore } from '@/store/customerAuthStore';
 import { useAuthStore } from '@/store/authStore';
 import { lazyWithReload } from '@/utils/lazyWithReload';
+import { isChristmasSeason } from '@/utils/holiday';
 
 // Public pages — lazy loaded for code splitting. lazyWithReload recovers from
 // stale chunk requests after a redeploy (see utils/lazyWithReload).
@@ -84,8 +86,10 @@ export default function App() {
         <Route
           path="*"
           element={
-            <>
+            // `contents` keeps these direct children of the flex column above.
+            <div className="contents" data-season={isChristmasSeason() ? 'christmas' : undefined}>
               <ClosureBanner />
+              <ChristmasBanner />
               <Navbar />
               <main className="flex-1">
                 <Suspense fallback={<PageLoader />}>
@@ -159,7 +163,7 @@ export default function App() {
               <Suspense fallback={null}>
                 <ChatWidget />
               </Suspense>
-            </>
+            </div>
           }
         />
       </Routes>

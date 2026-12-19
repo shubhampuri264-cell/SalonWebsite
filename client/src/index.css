@@ -285,7 +285,66 @@
   }
 }
 
+/*
+  Christmas look, on the public site only (App.tsx sets the attribute, and
+  utils/holiday.ts decides when). Swaps the rose accents for a deeper red by
+  overriding the theme variables every rose-* utility reads.
+*/
+[data-season='christmas'] {
+  --color-rose-50: #fdf1f0;
+  --color-rose-100: #f9dcda;
+  --color-rose-200: #efb5b3;
+  --color-rose-300: #df8583;
+  --color-rose-400: #cb5353;
+  --color-rose-500: #b4313a;
+  --color-rose-600: #99242e;
+  --color-rose-700: #7f1c26;
+  --color-rose-800: #64161e;
+  --color-rose-900: #480f16;
+  --color-primary: #b4313a;
+  --color-ring: #b4313a;
+}
+
+/* One 96px tile: a wire with a red, gold, green and cream bulb. */
+.christmas-lights {
+  height: 16px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='16'%3E%3Cpath d='M0 2Q12 8 24 2T48 2T72 2T96 2' fill='none' stroke='%23b8902a' stroke-opacity='.7'/%3E%3Cellipse cx='12' cy='9' rx='3' ry='4.5' fill='%23e2555c'/%3E%3Cellipse cx='36' cy='6' rx='3' ry='4.5' fill='%23f0c44c'/%3E%3Cellipse cx='60' cy='9' rx='3' ry='4.5' fill='%2377c596'/%3E%3Cellipse cx='84' cy='6' rx='3' ry='4.5' fill='%23fff4dc'/%3E%3C/svg%3E")
+    repeat-x center top;
+  animation: christmas-twinkle 2.8s ease-in-out infinite;
+}
+
+@keyframes christmas-twinkle {
+  50% {
+    opacity: 0.65;
+  }
+}
+
+/* As tall as its container, so 100% carries the flake at its top edge all the way down. */
+.snowflake {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  color: var(--color-gold-300);
+  opacity: 0.5;
+  animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+  from {
+    transform: translate(0, -5%);
+  }
+  50% {
+    transform: translate(18px, 47%);
+  }
+  to {
+    transform: translate(0, 100%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .snowflake {
+    display: none;
+  }
   *,
   *::before,
   *::after {
