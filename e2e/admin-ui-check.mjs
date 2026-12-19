@@ -556,8 +556,11 @@ async function phoneChecks(browser) {
     await clickText(page, '[role=tab]', 'Past');
     await page.waitForFunction(() => location.search.includes('view=past'));
     await waitText(page, 'past bookings');
-    const headings = await page.$$eval('section[aria-label] h2', (hs) => hs.filter((h) => h.offsetParent).map((h) => h.textContent));
-    assert.ok(/^Yesterday/.test(headings[0]), `past list should start with yesterday, got ${headings[0]}`);
+    // The "past bookings" count can appear before the past rows have loaded.
+    await page.waitForFunction(() => {
+      const first = [...document.querySelectorAll('section[aria-label] h2')].find((h) => h.offsetParent);
+      return first?.textContent.startsWith('Yesterday');
+    }, { timeout: 8000 });
     await shot(page, 'phone-02-appointments-past');
     await page.reload({ waitUntil: 'networkidle0' });
     await waitText(page, 'past bookings');
