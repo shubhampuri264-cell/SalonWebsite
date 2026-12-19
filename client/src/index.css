@@ -319,13 +319,55 @@
   }
 }
 
+/* Crosses the banner from left to right. Parked in view if motion is reduced. */
+.sleigh {
+  position: absolute;
+  top: 10px;
+  left: 0;
+  transform: translateX(6vw);
+  animation: sleigh-ride 24s linear infinite;
+}
+
+@keyframes sleigh-ride {
+  from {
+    transform: translateX(-200px);
+  }
+  to {
+    transform: translateX(100vw);
+  }
+}
+
+.sleigh-bob {
+  animation: sleigh-bob 3s ease-in-out infinite;
+}
+
+@keyframes sleigh-bob {
+  50% {
+    transform: translateY(6px) rotate(-2deg);
+  }
+}
+
+.christmas-bulb {
+  animation: christmas-twinkle 2.8s ease-in-out infinite;
+}
+
+.santa-wave {
+  transform-origin: 86px 92px;
+  animation: santa-wave 1.6s ease-in-out infinite;
+}
+
+@keyframes santa-wave {
+  50% {
+    transform: rotate(12deg);
+  }
+}
+
 /* As tall as its container, so 100% carries the flake at its top edge all the way down. */
 .snowflake {
   position: absolute;
   top: 0;
   height: 100%;
-  color: var(--color-gold-300);
-  opacity: 0.5;
+  opacity: 0.6;
   animation: snowfall linear infinite;
 }
 

@@ -3,7 +3,7 @@ import { Routes, Route } from 'react-router-dom';
 import type { Session } from '@supabase/supabase-js';
 import Navbar from '@/components/layout/Navbar';
 import ClosureBanner from '@/components/layout/ClosureBanner';
-import { ChristmasBanner } from '@/components/Christmas';
+import { ChristmasBanner, ChristmasTreeLine } from '@/components/Christmas';
 import Footer from '@/components/layout/Footer';
 import NoIndex from '@/components/NoIndex';
 import { supabase } from '@/api/supabase';
@@ -156,6 +156,7 @@ export default function App() {
                   </Routes>
                 </Suspense>
               </main>
+              <ChristmasTreeLine />
               <Footer />
               {/* Its OWN Suspense with a null fallback. Putting it inside the
                   page-level one above would blank the whole page while the

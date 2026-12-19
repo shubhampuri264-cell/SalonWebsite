@@ -3,7 +3,7 @@ import { Helmet } from '@dr.pogodin/react-helmet';
 import { Scissors, Star, Clock, CalendarCheck, ArrowRight, MapPin } from 'lucide-react';
 import Reveal from '@/components/Reveal';
 import { OffersSection } from '@/components/Offers';
-import { Snowfall } from '@/components/Christmas';
+import { ChristmasCorner, ChristmasTreeLine, Snowfall } from '@/components/Christmas';
 import { SALON_INFO } from '@/utils/dates';
 
 const SERVICE_GROUPS = [
@@ -65,7 +65,7 @@ export default function Home() {
 
       {/* Hero */}
       <section className="relative overflow-hidden">
-        <Snowfall />
+        <Snowfall count={44} seconds={20} className="text-gold-300" />
         <div className="container relative mx-auto grid items-center gap-10 px-4 py-16 md:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:py-24">
           {/* Copy */}
           <div>
@@ -103,7 +103,7 @@ export default function Home() {
           </div>
 
           {/* Storefront photo — treated to tame the signage */}
-          <div className="animate-rise" style={{ animationDelay: '220ms' }}>
+          <div className="animate-rise relative" style={{ animationDelay: '220ms' }}>
             <div className="relative aspect-4/5 overflow-hidden rounded-3xl shadow-[0_30px_60px_-24px_rgba(78,36,39,0.5)] sm:aspect-5/4 lg:aspect-4/5">
               {/*
                 The source is portrait, so the 4/5 boxes keep the banner and the
@@ -128,8 +128,10 @@ export default function Home() {
                 </span>
               </div>
             </div>
+            <ChristmasCorner />
           </div>
         </div>
+        <ChristmasTreeLine />
       </section>
 
       {/* Offerings strip */}
